@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+
+<html lang="ru">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Boost or Dota 2</title>
+
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;600;700&display=swap">
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <div class="ambient-glow"></div>
+
+       
+
+        <div class="app-header">
+
+            <h1 class="title">Boost<span>or</span>Dota 2</h1>
+
+            <div class="subtitle">PREMIUM BOOSTING SERVICE</div>
+
+        </div>
+
+
+
+        <div class="tabs-container">
+
+            <button class="tab-btn active" onclick="switchTab('boost')">БУСТ MMR</button>
+
+            <button class="tab-btn" onclick="switchTab('calibration')">КАЛИБРОВКА</button>
+
+            <button class="tab-btn" onclick="switchTab('lp')">ОТМЫВ LP</button>
+
+            <button class="tab-btn" onclick="switchTab('allpick')">ALL PICK</button>
+
+        </div>
+
+
+
+        <div id="gamesBlock" class="mmr-glass-card dynamic-block" style="display: none;">
+
+            <div class="mmr-header">
+
+                <label id="gamesLabel" for="gamesCount">КОЛИЧЕСТВО МАТЧЕЙ</label>
+
+                <input type="number" id="gamesCount" value="1" min="1" max="100">
+
+            </div>
+
+            <div class="slider-wrapper">
+
+                <input type="range" class="mmr-slider" id="gamesSlider" min="1" max="100" value="1" oninput="document.getElementById('gamesCount').value = this.value; document.getElementById('gamesCount').dispatchEvent(new Event('input'));">
+
+            </div>
+
+        </div>
+
+
+
+        <div id="mmrBlock" class="mmr-container dynamic-block">
+
+            <div class="mmr-glass-card">
+
+                <div class="mmr-header">
+
+                    <label for="currentMmr">ТЕКУЩИЙ MMR</label>
+
+                    <input type="number" id="currentMmr" value="0" min="0" max="10000">
+
+                </div>
+
+                <div class="slider-wrapper">
+
+                    <input type="range" class="mmr-slider" id="currentMmrSlider" min="0" max="10000" value="0" oninput="document.getElementById('currentMmr').value = this.value; document.getElementById('currentMmr').dispatchEvent(new Event('input'));">
+
+                </div>
+
+            </div>
+
+
+
+            <div class="mmr-glass-card">
+
+                <div class="mmr-header">
+
+                    <label for="targetMmr">ЖЕЛАЕМЫЙ MMR</label>
+
+                    <input type="number" id="targetMmr" value="0" min="0" max="10000">
+
+                </div>
+
+                <div class="slider-wrapper">
+
+                    <input type="range" class="mmr-slider" id="targetMmrSlider" min="0" max="10000" value="0" oninput="document.getElementById('targetMmr').value = this.value; document.getElementById('targetMmr').dispatchEvent(new Event('input'));">
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="options-glass-card">
+
+            <div class="option-row eta-row">
+
+                <span class="eta-label">СРОК ВЫПОЛНЕНИЯ:</span>
+
+                <span id="etaText" class="eta-value">~ 0 дн.</span>
+
+            </div>
+
+
+
+            <div class="option-row">
+
+                <span class="option-name">Совместная игра (Duo Queue) (+50%)</span>
+
+                <label class="cyber-switch">
+
+                    <input type="checkbox" id="optDuo">
+
+                    <span class="cyber-slider"></span>
+
+                </label>
+
+            </div>
+
+
+
+            <div class="option-row">
+
+                <span class="option-name">Жетон Двойного Рейтинга (+50%)</span>
+
+                <label class="cyber-switch">
+
+                    <input type="checkbox" id="optDoubleRating">
+
+                    <span class="cyber-slider"></span>
+
+                </label>
+
+            </div>
+
+
+
+            <div class="option-row">
+
+                <span class="option-name">Приоритетное выполнение (+20%)</span>
+
+                <label class="cyber-switch">
+
+                    <input type="checkbox" id="optPriority">
+
+                    <span class="cyber-slider"></span>
+
+                </label>
+
+            </div>
+
+
+
+            <div class="option-row">
+
+                <span class="option-name">Выбор героев (+10%)</span>
+
+                <label class="cyber-switch">
+
+                    <input type="checkbox" id="optHeroes">
+
+                    <span class="cyber-slider"></span>
+
+                </label>
+
+            </div>
+
+
+
+            <div class="option-row">
+
+                <span class="option-name">Играть офлайн</span>
+
+                <label class="cyber-switch">
+
+                    <input type="checkbox" id="optOffline">
+
+                    <span class="cyber-slider"></span>
+
+                </label>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="promo-glass-card">
+
+            <div class="promo-title">АКТИВАЦИЯ СКИДКИ</div>
+
+            <div class="promo-row">
+
+                <input type="text" id="promoInput" placeholder="Введите промокод...">
+
+                <button id="applyPromo">ПРИМЕНИТЬ</button>
+
+            </div>
+
+            <div id="promoInfo" class="promo-info"></div>
+
+        </div>
+
+
+
+        <div class="checkout-glass-card">
+
+            <div class="price-row">
+
+                <span class="price-label">ИТОГОВАЯ СТОИМОСТЬ:</span>
+
+                <span class="price-value" id="totalPrice">0 руб.</span>
+
+            </div>
+
+            <button class="action-btn" id="checkoutBtn">ОФОРМИТЬ ЗАКАЗ</button>
+
+        </div>
+
+
+
+        <div class="support-container">
+
+            <a href="https://t.me/boostigordota2" target="_blank" class="support-btn">
+
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+
+                ТЕХНИЧЕСКАЯ ПОДДЕРЖКА
+
+            </a>
+
+        </div>
+
+    </div>
+
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
